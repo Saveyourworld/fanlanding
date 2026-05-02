@@ -1,0 +1,179 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portable Solar Fan - Stay Cool Anywhere</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+    <section class="bg-white py-10 px-4 text-center border-b-4 border-orange-500">
+        <div class="max-w-md mx-auto">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 leading-tight mb-2">
+                Stay Cool Anywhere – Rechargeable Portable Fan with 12-Hour Battery
+            </h1>
+            <p class="text-lg text-gray-600 mb-6 font-medium">Perfect for home, office, travel & power outages.</p>
+            
+            <div class="bg-black h-64 rounded-xl mb-6 flex items-center justify-center overflow-hidden shadow-lg relative">
+                <video src="{% static 'fodable.MP4' %}" autoplay loop muted controls class="absolute inset-0 w-full h-full object-cover"></video>
+            </div>
+
+            <div class="mb-6">
+                <p class="text-sm text-gray-500 line-through">Normal Price: ₦55,000</p>
+                <p class="text-3xl font-black text-red-600">Promo Price: ₦35,000</p>
+            </div>
+
+            <a href="#order-form" class="block w-full bg-orange-600 text-white font-bold text-xl py-4 rounded-lg shadow-lg hover:bg-orange-700 transition animate-pulse">
+                Order Now – Pay on Delivery
+            </a>
+        </div>
+    </section>
+
+    <section class="py-10 px-4 bg-gray-100">
+        <div class="max-w-md mx-auto">
+            <h2 class="text-2xl font-bold text-center mb-6">Trusted by 1,000+ Nigerians</h2>
+            
+            <div id="testimonial-box" class="bg-white p-6 rounded-lg shadow mb-6 fade-in h-32 flex flex-col justify-center">
+                <div class="flex items-center mb-2">
+                    <span class="text-yellow-400 text-lg">⭐⭐⭐⭐⭐</span>
+                </div>
+                <p id="testimony-text" class="italic text-gray-700 text-sm">"This fan saved me during the grid collapse. The battery actually lasts all night!"</p>
+                <p id="testimony-author" class="text-sm font-bold mt-2">- Chuks from Lagos</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow overflow-hidden border border-gray-300">
+                <img src="{% static 'FAN.JPG' %}" alt="WhatsApp Customer Review" class="w-full h-auto object-cover">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-10 px-4 bg-white">
+        <div class="max-w-md mx-auto space-y-6">
+            <h2 class="text-2xl font-bold text-center mb-6">Why You Need This Fan Today</h2>
+            <div class="flex items-start"><div class="text-3xl mr-4">🔋</div><div><h3 class="font-bold text-lg">Never Suffer Heat Again</h3><p class="text-gray-600">Rechargeable battery works even when they take the light.</p></div></div>
+            <div class="flex items-start"><div class="text-3xl mr-4">🎒</div><div><h3 class="font-bold text-lg">Carry It Anywhere</h3><p class="text-gray-600">Lightweight design makes it perfect for everywhere.</p></div></div>
+        </div>
+    </section>
+
+    <section class="py-10 px-4 bg-gray-50">
+        <div class="max-w-md mx-auto">
+            <div class="rounded-xl mb-8 overflow-hidden shadow-lg border border-gray-200">
+                <video src="{% static 'fangif.MP4' %}" autoplay loop muted playsinline class="w-full h-auto object-cover"></video>
+            </div>
+            <h2 class="text-xl font-bold border-b pb-2 mb-4">What's in the box?</h2>
+            <ul class="list-disc pl-5 text-gray-700 space-y-2">
+                <li>1x Portable Rechargeable Fan</li>
+                <li>1x USB Charging Cable</li>
+                <li>Battery: 10,000mAh</li>
+                <li>Charging time: 3-4 hours</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="order-form" class="py-10 px-4 bg-white shadow-inner">
+        <div class="max-w-md mx-auto">
+            <div class="bg-red-100 text-red-700 p-3 rounded text-center font-bold mb-6">
+                ⚠️ Hurry! Only 17 Units Left at ₦35,000
+            </div>
+            <h2 class="text-2xl font-black text-center mb-2">Place Your Order Now</h2>
+            
+            <form method="POST" class="bg-gray-50 p-6 rounded-xl border border-gray-200 shadow-sm">
+                {% csrf_token %}
+                {{ form.full_name }}
+                {{ form.phone_number }}
+                {{ form.delivery_address }}
+                {{ form.state }}
+                <label class="block text-sm font-bold text-gray-700 mb-1">Quantity</label>
+                {{ form.quantity }}
+                <div class="bg-blue-50 p-3 rounded mb-4 text-sm">
+                    <strong>Total Price:</strong> ₦<span id="total-price">35,000</span>
+                </div>
+                <button type="submit" class="w-full bg-green-600 text-white font-bold text-xl py-4 rounded-lg shadow-lg hover:bg-green-700 transition">
+                    Place Order Now – Pay on Delivery
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="py-6 bg-gray-900 text-gray-400 text-center text-sm">
+        <p>© 2026 PortableFan NG. All rights reserved.</p>
+        <div class="mt-4 space-x-4">
+            <button onclick="openModal('privacyModal')" class="hover:text-white underline">Privacy Policy</button>
+            <button onclick="openModal('termsModal')" class="hover:text-white underline">Terms of Service & Delivery</button>
+        </div>
+    </footer>
+
+    <div id="privacyModal" class="hidden fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center p-4">
+        <div class="bg-white text-gray-800 rounded-lg max-w-md w-full p-6 max-h-[80vh] overflow-y-auto">
+            <h2 class="text-2xl font-bold mb-4">Privacy Policy</h2>
+            <p class="text-sm mb-4">We respect your privacy. All information collected on this website (Name, Phone Number, Delivery Address) is strictly used for processing your order and facilitating nationwide delivery.</p>
+            <p class="text-sm mb-4">We do not sell, rent, or share your data with third parties outside of our dispatch and logistics partners in Lagos and across Nigeria.</p>
+            <button onclick="closeModal('privacyModal')" class="w-full bg-orange-600 text-white font-bold py-2 rounded mt-4">Close</button>
+        </div>
+    </div>
+
+    <div id="termsModal" class="hidden fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center p-4">
+        <div class="bg-white text-gray-800 rounded-lg max-w-md w-full p-6 max-h-[80vh] overflow-y-auto">
+            <h2 class="text-2xl font-bold mb-4">Terms of Service & Delivery</h2>
+            <p class="text-sm mb-2 font-bold">1. Operations</p>
+            <p class="text-sm mb-4">We operate from Lagos, Nigeria. We offer full Pay-On-Delivery services within Lagos State and selected major cities nationwide.</p>
+            <p class="text-sm mb-2 font-bold">2. Delivery Timelines</p>
+            <p class="text-sm mb-4">Lagos Deliveries: 24 to 48 hours.<br>Nationwide Deliveries (Outside Lagos): 2 to 5 working days depending on the state.</p>
+            <p class="text-sm mb-2 font-bold">3. Returns & Refunds</p>
+            <p class="text-sm mb-4">Because you inspect the product before paying, returns are only accepted for factory defects within 7 days of purchase. The item must be returned in its original packaging.</p>
+            <button onclick="closeModal('termsModal')" class="w-full bg-orange-600 text-white font-bold py-2 rounded mt-4">Close</button>
+        </div>
+    </div>
+
+    <script>
+        const unitPrice = 35000;
+        const qtyInput = document.getElementById('qty-selector');
+        const priceDisplay = document.getElementById('total-price');
+
+        qtyInput.addEventListener('input', function() {
+            let qty = parseInt(this.value);
+            if (isNaN(qty) || qty < 1) qty = 1;
+            let total = qty * unitPrice;
+            priceDisplay.textContent = total.toLocaleString('en-US');
+        });
+
+        const testimonials = [
+            { text: "This fan saved me during the grid collapse. The battery actually lasts all night!", author: "- Chuks from Lagos" },
+            { text: "Very solid build. I received mine in Port Harcourt just 3 days after ordering.", author: "- Preye from Rivers" },
+            { text: "The air output is very strong. I use it for my baby's room and it's quiet.", author: "- Amina from Abuja" },
+            { text: "Real value for money at ₦35,000. Customer service was polite and delivery was fast.", author: "- Tobi from Ikeja" },
+            { text: "Exactly what I saw in the video is what I got. Thank you!", author: "- Nneka from Enugu" }
+        ];
+
+        let testIndex = 0;
+        const textElement = document.getElementById('testimony-text');
+        const authorElement = document.getElementById('testimony-author');
+        const testBox = document.getElementById('testimonial-box');
+
+        setInterval(() => {
+            testBox.classList.remove('fade-in');
+            void testBox.offsetWidth; 
+            
+            testIndex = (testIndex + 1) % testimonials.length;
+            textElement.textContent = `"${testimonials[testIndex].text}"`;
+            authorElement.textContent = testimonials[testIndex].author;
+            
+            testBox.classList.add('fade-in');
+        }, 4000); 
+
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
